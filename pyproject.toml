@@ -11,6 +11,12 @@ dev = [
     "ruff>=0.17.6",
 ]
 
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]  # pycodestyle, pyflakes, isort, bugbear, pyupgrade
+
 [tool.uv.workspace]
 members = [
     "apps/cli-call-openai",
