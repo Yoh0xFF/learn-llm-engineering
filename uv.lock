@@ -9,6 +9,7 @@ resolution-markers = [
 [manifest]
 members = [
     "cli-call-openai",
+    "cli-llm-brochure",
     "learn-llm-engineering",
 ]
 
@@ -112,6 +113,11 @@ requires-dist = [
     { name = "openai", specifier = ">=3.62.2" },
     { name = "python-dotenv", specifier = ">=1.2.4" },
 ]
+
+[[package]]
+name = "cli-llm-brochure"
+version = "0.1.0"
+source = { editable = "apps/cli-llm-brochure" }
 
 [[package]]
 name = "colorama"
