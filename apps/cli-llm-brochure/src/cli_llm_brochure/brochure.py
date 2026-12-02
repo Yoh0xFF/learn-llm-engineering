@@ -1,5 +1,7 @@
 from openai import OpenAI
 from openai.types.chat import ChatCompletionMessageParam
+from rich.live import Live
+from rich.markdown import Markdown
 
 from cli_llm_brochure.relevant_links import select_website_relevant_links
 from cli_llm_brochure.scraper import fetch_website_content
@@ -46,7 +48,10 @@ def create_website_brochure(client: OpenAI, model: str, company_name: str, url: 
     stream = client.chat.completions.create(model=model, reasoning_effort="none", messages=messages, stream=True)
 
     print("\n\n")
-    for chunk in stream:
-        content = chunk.choices[0].delta.content or ""
-        print(content, end="", flush=True)
+    text = ""
+    with Live(Markdown(""), refresh_per_second=10) as live:
+        for chunk in stream:
+            content = chunk.choices[0].delta.content or ""
+            text += content
+            live.update(Markdown(text))
     print("\n\n")
