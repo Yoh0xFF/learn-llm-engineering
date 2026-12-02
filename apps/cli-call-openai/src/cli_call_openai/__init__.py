@@ -1,2 +1,10 @@
+import os
+
+from dotenv import find_dotenv, load_dotenv
+
+
 def main() -> None:
-    print("Hello from cli-call-openai!")
+    load_dotenv(find_dotenv())
+    print(
+        f"Hello from cli-call-openai! This is OpenAI key: {os.environ.get('OPENAI_API_KEY')}"
+    )
