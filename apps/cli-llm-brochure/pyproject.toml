@@ -7,7 +7,11 @@ authors = [
     { name = "Ioram Gordadze", email = "Yoh0xFF@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "lxml>=6.2.1",
+    "requests>=2.34.2",
+]
 
 [project.scripts]
 cli-llm-brochure = "cli_llm_brochure:main"
