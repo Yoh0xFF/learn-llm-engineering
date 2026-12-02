@@ -7,7 +7,7 @@ from openai import OpenAI
 
 from cli_llm_brochure.brochure import create_website_brochure
 
-model = "gpt-6-luna"
+_MODEL = "gpt-6-luna"
 
 
 def main() -> None:
@@ -20,6 +20,6 @@ def main() -> None:
     client = OpenAI()
 
     try:
-        create_website_brochure(client, model, args.company_name, args.url)
+        create_website_brochure(client, _MODEL, args.company_name, args.url)
     except requests.RequestException as error:
         sys.exit(f"Failed to fetch {args.url}: {error}")

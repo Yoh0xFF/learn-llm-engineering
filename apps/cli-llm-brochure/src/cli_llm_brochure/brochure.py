@@ -11,9 +11,9 @@ from cli_llm_brochure.relevant_links import select_website_relevant_links
 from cli_llm_brochure.scraper import extract_content, extract_links, fetch_page, fetch_website_content
 
 # Every fetched page is sent to the model: landing page + up to this many link pages, 2,000 chars each.
-max_relevant_links = 4
+_MAX_RELEVANT_LINKS = 4
 
-website_brochure_system_prompt = """
+_WEBSITE_BROCHURE_SYSTEM_PROMPT = """
 You are an assistant that analyzes the contents of several relevant pages from a company website
 and creates a short brochure about the company for prospective customers, investors and recruits.
 Respond in markdown without code blocks.
@@ -25,7 +25,7 @@ def _collect_website_content(client: OpenAI, model: str, url: str) -> str:
     links = extract_links(landing_page, url)  # before extract_content, which strips tags from the page
     content = extract_content(landing_page)
 
-    relevant_links = select_website_relevant_links(client, model, url, links)[:max_relevant_links]
+    relevant_links = select_website_relevant_links(client, model, url, links)[:_MAX_RELEVANT_LINKS]
 
     sections = [f"# Landing Page:\n\n{content}", "## Relevant Links:"]
     for link in relevant_links:
@@ -58,7 +58,7 @@ def create_website_brochure(client: OpenAI, model: str, company_name: str, url: 
     """
     user_prompt = _build_website_brochure_user_prompt(client, model, company_name, url)
     messages: list[ChatCompletionMessageParam] = [
-        {"role": "system", "content": website_brochure_system_prompt},
+        {"role": "system", "content": _WEBSITE_BROCHURE_SYSTEM_PROMPT},
         {"role": "user", "content": user_prompt},
     ]
 
