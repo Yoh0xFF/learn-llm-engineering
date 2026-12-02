@@ -20,4 +20,4 @@ select = [
 ] # pycodestyle, pyflakes, isort, bugbear, pyupgrade
 
 [tool.uv.workspace]
-members = ["apps/cli-call-openai", "apps/cli-llm-brochure"]
+members = ["apps/cli-llm-call", "apps/cli-llm-brochure"]

@@ -8,8 +8,8 @@ resolution-markers = [
 
 [manifest]
 members = [
-    "cli-call-openai",
     "cli-llm-brochure",
+    "cli-llm-call",
     "learn-llm-engineering",
 ]
 
@@ -216,21 +216,6 @@ wheels = [
 ]
 
 [[package]]
-name = "cli-call-openai"
-version = "0.1.0"
-source = { editable = "apps/cli-call-openai" }
-dependencies = [
-    { name = "openai" },
-    { name = "python-dotenv" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "openai", specifier = ">=3.62.2" },
-    { name = "python-dotenv", specifier = ">=1.2.4" },
-]
-
-[[package]]
 name = "cli-llm-brochure"
 version = "0.1.0"
 source = { editable = "apps/cli-llm-brochure" }
@@ -245,6 +230,21 @@ requires-dist = [
     { name = "beautifulsoup4", specifier = ">=4.15.0" },
     { name = "lxml", specifier = ">=6.2.1" },
     { name = "requests", specifier = ">=2.34.2" },
+]
+
+[[package]]
+name = "cli-llm-call"
+version = "0.1.0"
+source = { editable = "apps/cli-llm-call" }
+dependencies = [
+    { name = "openai" },
+    { name = "python-dotenv" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "openai", specifier = ">=3.62.2" },
+    { name = "python-dotenv", specifier = ">=1.2.4" },
 ]
 
 [[package]]
