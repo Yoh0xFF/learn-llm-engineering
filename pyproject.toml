@@ -5,19 +5,19 @@ requires-python = ">=3.13"
 dependencies = []
 
 [dependency-groups]
-dev = [
-    "mypy>=2.4.1",
-    "pytest>=9.2.0",
-    "ruff>=0.17.6",
-]
+dev = ["mypy>=2.4.1", "pytest>=9.2.0", "ruff>=0.17.6"]
 
 [tool.ruff]
 line-length = 120
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "B", "UP"]  # pycodestyle, pyflakes, isort, bugbear, pyupgrade
+select = [
+    "E",
+    "F",
+    "I",
+    "B",
+    "UP",
+] # pycodestyle, pyflakes, isort, bugbear, pyupgrade
 
 [tool.uv.workspace]
-members = [
-    "apps/cli-call-openai",
-]
+members = ["apps/cli-call-openai"]

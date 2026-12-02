@@ -3,14 +3,9 @@ name = "cli-call-openai"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-authors = [
-    { name = "Ioram Gordadze", email = "Yoh0xFF@gmail.com" }
-]
+authors = [{ name = "Ioram Gordadze", email = "Yoh0xFF@gmail.com" }]
 requires-python = ">=3.14"
-dependencies = [
-    "openai>=3.62.2",
-    "python-dotenv>=1.2.4",
-]
+dependencies = ["openai>=3.62.2", "python-dotenv>=1.2.4"]
 
 [project.scripts]
 cli-call-openai = "cli_call_openai:main"
