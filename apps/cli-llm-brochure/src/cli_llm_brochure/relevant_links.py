@@ -2,8 +2,6 @@ from openai import OpenAI
 from openai.types.chat import ChatCompletionMessageParam
 from pydantic import BaseModel
 
-from cli_llm_brochure.scraper import fetch_website_links
-
 
 class WebsiteLink(BaseModel):
     type: str
@@ -28,21 +26,20 @@ You should respond in JSON as in this example:
 }"""
 
 
-def _build_website_links_user_prompt(url: str) -> str:
-    links = fetch_website_links(url)
+def _build_website_links_user_prompt(url: str, links: list[str]) -> str:
     return f"""
     Here is the list of links on the website {url} -
     Please decide which of these are relevant web links for a brochure about the company,
     respond with the full https URL in JSON format.
     Do not include Terms of Service, Privacy, email links.
 
-    Links (some might be relative links):
-    {("\n").join(links)}
+    Links:
+    {"\n".join(links)}
     """
 
 
-def select_website_relevant_links(client: OpenAI, model: str, url: str) -> list[WebsiteLink]:
-    user_prompt = _build_website_links_user_prompt(url)
+def select_website_relevant_links(client: OpenAI, model: str, url: str, links: list[str]) -> list[WebsiteLink]:
+    user_prompt = _build_website_links_user_prompt(url, links)
     messages: list[ChatCompletionMessageParam] = [
         {"role": "system", "content": website_links_system_prompt},
         {"role": "user", "content": user_prompt},

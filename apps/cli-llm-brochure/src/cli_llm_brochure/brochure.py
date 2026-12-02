@@ -1,10 +1,17 @@
+import sys
+from urllib.parse import urljoin
+
+import requests
 from openai import OpenAI
 from openai.types.chat import ChatCompletionMessageParam
 from rich.live import Live
 from rich.markdown import Markdown
 
 from cli_llm_brochure.relevant_links import select_website_relevant_links
-from cli_llm_brochure.scraper import fetch_website_content
+from cli_llm_brochure.scraper import extract_content, extract_links, fetch_page, fetch_website_content
+
+# Every fetched page is sent to the model: landing page + up to this many link pages, 2,000 chars each.
+max_relevant_links = 4
 
 website_brochure_system_prompt = """
 You are an assistant that analyzes the contents of several relevant pages from a company website
@@ -13,21 +20,27 @@ Respond in markdown without code blocks.
 Include details of company culture, customers and careers/jobs if you have the information."""
 
 
-def _fetch_website_and_relevant_links(client: OpenAI, model: str, url: str) -> str:
-    content = fetch_website_content(url)
-    relevant_links = select_website_relevant_links(client, model, url)
+def _collect_website_content(client: OpenAI, model: str, url: str) -> str:
+    landing_page = fetch_page(url)
+    links = extract_links(landing_page, url)  # before extract_content, which strips tags from the page
+    content = extract_content(landing_page)
 
-    result = f"# Landing Page:\n\n{content}\n\n## Relevant Links:\n\n"
+    relevant_links = select_website_relevant_links(client, model, url, links)[:max_relevant_links]
+
+    sections = [f"# Landing Page:\n\n{content}", "## Relevant Links:"]
     for link in relevant_links:
-        result += f"### Link: {link.type}\n\n"
-        link_contenrt = fetch_website_content(link.url)
-        result += f"{link_contenrt}\n\n"
-    return result
+        link_url = urljoin(url, link.url)  # in case the model returns a relative URL
+        try:
+            link_content = fetch_website_content(link_url)
+        except requests.RequestException as error:
+            print(f"Skipping {link_url}: {error}", file=sys.stderr)
+            continue
+        sections.append(f"### Link: {link.type}\n\n{link_content}")
+    return "\n\n".join(sections)
 
 
 def _build_website_brochure_user_prompt(client: OpenAI, model: str, company_name: str, url: str) -> str:
-    content = _fetch_website_and_relevant_links(client, model, url)
-    content = content[:5000]
+    content = _collect_website_content(client, model, url)
 
     return f"""
     You are looking at a company called: {company_name}
@@ -38,7 +51,11 @@ def _build_website_brochure_user_prompt(client: OpenAI, model: str, company_name
     """
 
 
-def create_website_brochure(client: OpenAI, model: str, company_name: str, url: str):
+def create_website_brochure(client: OpenAI, model: str, company_name: str, url: str) -> str:
+    """Stream the brochure to the terminal as rendered markdown and return its full text.
+
+    Raises requests.RequestException if the landing page can't be fetched.
+    """
     user_prompt = _build_website_brochure_user_prompt(client, model, company_name, url)
     messages: list[ChatCompletionMessageParam] = [
         {"role": "system", "content": website_brochure_system_prompt},
@@ -47,11 +64,12 @@ def create_website_brochure(client: OpenAI, model: str, company_name: str, url: 
 
     stream = client.chat.completions.create(model=model, reasoning_effort="none", messages=messages, stream=True)
 
-    print("\n\n")
+    print()
     text = ""
     with Live(Markdown(""), refresh_per_second=10) as live:
         for chunk in stream:
-            content = chunk.choices[0].delta.content or ""
-            text += content
-            live.update(Markdown(text))
-    print("\n\n")
+            if chunk.choices and (delta := chunk.choices[0].delta.content):
+                text += delta
+                live.update(Markdown(text))
+    print()
+    return text
