@@ -23,3 +23,7 @@ cli-llm-brochure = "cli_llm_brochure:main"
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.deptry.per_rule_ignores]
+# lxml is loaded by name in BeautifulSoup(..., "lxml"), never imported
+DEP002 = ["lxml"]
