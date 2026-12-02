@@ -11,3 +11,8 @@ wheels/
 
 # macOS
 .DS_Store
+
+# Environment variables (keep .env.example tracked)
+.env
+.env.*
+!.env.example
