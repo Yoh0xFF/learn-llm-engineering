@@ -6,7 +6,7 @@ Small Python apps for learning how to build with LLMs, organised as a single [uv
 
 | App | Description |
 | --- | --- |
-| [cli-llm-call](apps/cli-llm-call) | Call an LLM with the OpenAI SDK: a simple message and a system prompt |
+| [cli-call-ai](apps/cli-call-ai) | Call an LLM with the OpenAI SDK: a simple message and a system prompt |
 | [cli-llm-brochure](apps/cli-llm-brochure) | Scrape a company website and generate a brochure, streamed as Markdown |
 
 ## Setup
@@ -52,7 +52,7 @@ Run `make check` before committing.
 ```
 .
 ├── apps/               # runnable apps, one uv project each
-│   ├── cli-llm-call/
+│   ├── cli-call-ai/
 │   └── cli-llm-brochure/
 ├── packages/           # shared libraries (none yet)
 ├── .env.example        # environment variables the apps need

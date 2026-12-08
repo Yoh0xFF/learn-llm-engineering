@@ -12,7 +12,7 @@ The app sends two chat completion requests and prints each reply:
 From the workspace root:
 
 ```bash
-uv run --package cli-llm-call cli-llm-call
+uv run --package cli-call-ai cli-call-ai
 ```
 
 Requires `OPENAI_API_KEY` in the workspace root `.env`.

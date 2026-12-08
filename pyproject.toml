@@ -21,7 +21,7 @@ select = [
 
 [tool.uv.workspace]
 members = [
-    "apps/cli-llm-call",
+    "apps/cli-call-ai",
     "apps/cli-llm-brochure",
     "apps/web-airline-ai-assistant",
 ]
