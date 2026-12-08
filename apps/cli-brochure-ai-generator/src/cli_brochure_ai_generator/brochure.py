@@ -7,8 +7,8 @@ from openai.types.chat import ChatCompletionMessageParam
 from rich.live import Live
 from rich.markdown import Markdown
 
-from cli_llm_brochure.relevant_links import select_website_relevant_links
-from cli_llm_brochure.scraper import extract_content, extract_links, fetch_page, fetch_website_content
+from cli_brochure_ai_generator.relevant_links import select_website_relevant_links
+from cli_brochure_ai_generator.scraper import extract_content, extract_links, fetch_page, fetch_website_content
 
 # Every fetched page is sent to the model: landing page + up to this many link pages, 2,000 chars each.
 _MAX_RELEVANT_LINKS = 4

@@ -1,5 +1,5 @@
 [project]
-name = "cli-llm-brochure"
+name = "cli-brochure-ai-generator"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -18,7 +18,7 @@ dependencies = [
 ]
 
 [project.scripts]
-cli-llm-brochure = "cli_llm_brochure:main"
+cli-brochure-ai-generator = "cli_brochure_ai_generator:main"
 
 [build-system]
 requires = ["hatchling"]

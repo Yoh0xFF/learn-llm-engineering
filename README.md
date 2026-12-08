@@ -6,8 +6,9 @@ Small Python apps for learning how to build with LLMs, organised as a single [uv
 
 | App | Description |
 | --- | --- |
+| [cli-brochure-ai-generator](apps/cli-brochure-ai-generator) | Scrape a company website and generate a brochure, streamed as Markdown |
 | [cli-call-ai](apps/cli-call-ai) | Call an LLM with the OpenAI SDK: a simple message and a system prompt |
-| [cli-llm-brochure](apps/cli-llm-brochure) | Scrape a company website and generate a brochure, streamed as Markdown |
+| [web-airline-ai-assistant](apps/web-airline-ai-assistant) | Chat with an OpenAI assistant in the browser (Gradio): streamed replies that keep the conversation history |
 
 ## Setup
 
@@ -28,7 +29,7 @@ Then put your real `OPENAI_API_KEY` in `.env`. It is gitignored; never commit it
 From the workspace root, select the app with `--package`:
 
 ```bash
-uv run --package cli-llm-brochure cli-llm-brochure "Toptal" https://www.toptal.com
+uv run --package cli-brochure-ai-generator cli-brochure-ai-generator "Toptal" https://www.toptal.com
 ```
 
 Each app loads the root `.env` itself (via `python-dotenv`), so it also works when started from an IDE.
@@ -52,8 +53,9 @@ Run `make check` before committing.
 ```
 .
 ├── apps/               # runnable apps, one uv project each
+│   ├── cli-brochure-ai-generator/
 │   ├── cli-call-ai/
-│   └── cli-llm-brochure/
+│   └── web-airline-ai-assistant/
 ├── packages/           # shared libraries (none yet)
 ├── .env.example        # environment variables the apps need
 ├── Makefile            # dev commands

@@ -12,8 +12,8 @@ resolution-markers = [
 
 [manifest]
 members = [
+    "cli-brochure-ai-generator",
     "cli-call-ai",
-    "cli-llm-brochure",
     "learn-llm-engineering",
     "web-airline-ai-assistant",
 ]
@@ -304,24 +304,9 @@ wheels = [
 ]
 
 [[package]]
-name = "cli-call-ai"
+name = "cli-brochure-ai-generator"
 version = "0.1.0"
-source = { editable = "apps/cli-call-ai" }
-dependencies = [
-    { name = "openai" },
-    { name = "python-dotenv" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "openai", specifier = ">=3.62.2" },
-    { name = "python-dotenv", specifier = ">=1.2.4" },
-]
-
-[[package]]
-name = "cli-llm-brochure"
-version = "0.1.0"
-source = { editable = "apps/cli-llm-brochure" }
+source = { editable = "apps/cli-brochure-ai-generator" }
 dependencies = [
     { name = "beautifulsoup4" },
     { name = "lxml" },
@@ -341,6 +326,21 @@ requires-dist = [
     { name = "python-dotenv", specifier = ">=1.2.4" },
     { name = "requests", specifier = ">=2.34.2" },
     { name = "rich", specifier = ">=15.0.0" },
+]
+
+[[package]]
+name = "cli-call-ai"
+version = "0.1.0"
+source = { editable = "apps/cli-call-ai" }
+dependencies = [
+    { name = "openai" },
+    { name = "python-dotenv" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "openai", specifier = ">=3.62.2" },
+    { name = "python-dotenv", specifier = ">=1.2.4" },
 ]
 
 [[package]]

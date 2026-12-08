@@ -5,7 +5,7 @@ import requests
 from dotenv import find_dotenv, load_dotenv
 from openai import OpenAI
 
-from cli_llm_brochure.brochure import create_website_brochure
+from cli_brochure_ai_generator.brochure import create_website_brochure
 
 _MODEL = "gpt-6-luna"
 
